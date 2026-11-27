@@ -8,4 +8,6 @@ read_macros = false
 [[languages.cpp.environments]]
 CXX = "g++"
 # AC Library は CI で /tmp/ac-library に clone する（.github/workflows/verify.yml 参照）
-CXXFLAGS = ["-std=c++20", "-O2", "-Wall", "-I", "/tmp/ac-library"]
+# -I ではなく -isystem にする: -I だと依存解析 (g++ -MM) に AC Library のファイルが入り，
+# リポジトリ外のパスを git ls-files に渡して oj-resolve が失敗する
+CXXFLAGS = ["-std=c++20", "-O2", "-Wall", "-isystem", "/tmp/ac-library"]
