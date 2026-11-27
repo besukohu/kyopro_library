@@ -7,12 +7,12 @@
     // manual-verify: submission https://atcoder.jp/contests/abc999/submissions/12345678
     // manual-verify: verdict AC (max 812 ms / TL 2000 ms)
     // manual-verify: tags 木DP, 全方位木DP
-    // manual-verify: strength normal
     // manual-verify: date 2026-11-27
     // manual-verify: hash 0123456789abcdef
     // competitive-verifier: DISPLAY no-index
 
-- strength : strong / normal / weak（その問題のテストがどれくらい強いか）
+- strength : 省略可。テストが弱そうな問題にだけ `// manual-verify: strength weak` と書く
+             （strong / weak。書かなければ普通扱い）
 - date, hash は `stamp` サブコマンドが書き込む（手で書かない）
 - hash は「この記録ファイルが include しているライブラリ（推移的に）」の内容のハッシュ。
   ライブラリを書き換えるとずれるので、`check` で「要再提出」として検出できる。
@@ -166,7 +166,10 @@ def cmd_new(args: argparse.Namespace) -> int:
         "// manual-verify: submission ",
         "// manual-verify: verdict AC",
         f"// manual-verify: tags {args.tags or ''}".rstrip(),
-        f"// manual-verify: strength {args.strength}",
+    ]
+    if args.strength:
+        header.append(f"// manual-verify: strength {args.strength}")
+    header += [
         "// competitive-verifier: DISPLAY no-index",
         "",
     ]
@@ -252,7 +255,7 @@ def main() -> int:
     p.add_argument("file")
     p.add_argument("--url", required=True, help="問題の URL")
     p.add_argument("--tags", help="カンマ区切りのタグ")
-    p.add_argument("--strength", default="normal", choices=sorted(STRENGTHS))
+    p.add_argument("--strength", choices=sorted(STRENGTHS), help="省略可（テストが弱そうなときだけ weak を指定）")
     p.set_defaults(func=cmd_new)
 
     p = sub.add_parser("stamp", help="提出後に実行: 依存ライブラリのハッシュと日付を書き込む")

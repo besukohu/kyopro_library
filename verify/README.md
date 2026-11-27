@@ -48,7 +48,7 @@ python3 scripts/manual_verify.py index
 ```
 
 - `check` は、記録時から依存ライブラリ（推移的に include しているもの）の内容が変わっていれば `STALE`（要再提出）と表示する。
-- `strength` には問題のテストの強さを `strong` / `normal` / `weak` で書く。`weak` のものは STANDALONE のランダムテストで補強するとよい。
+- `strength` は省略してよい。テストが弱そうな問題にだけ `// manual-verify: strength weak` と書いておくと、一覧で見分けられる。`weak` のものは STANDALONE のランダムテストで補強するとよい。
 - push 時に [.github/workflows/manual-verify.yml](../.github/workflows/manual-verify.yml) が `check` を実行し、一覧を Actions の Summary に出す。失敗にはせず、warning を出すだけ。
 
 ## 手元での実行
