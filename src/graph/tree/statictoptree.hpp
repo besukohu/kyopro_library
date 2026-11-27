@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
-
-#include "../../base.hpp"
+using namespace std;
+using ll = long long;
 
 enum STT_ope {
     RAKE,

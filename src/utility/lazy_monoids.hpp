@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 template <class M>
 concept lazy_monoid = requires {
@@ -33,40 +35,44 @@ struct range_set_range_sum {
 };
 
 struct range_add_range_min {
+    static constexpr ll inf = 1LL << 61;
     using value_t = ll;
     using lazy_t = ll;
     static value_t op(value_t a, value_t b) { return min(a, b); }
-    static value_t e() { return INF; }
+    static value_t e() { return inf; }
     static value_t mapping(lazy_t f, value_t x) { return x + f; }
     static lazy_t composition(lazy_t f, lazy_t g) { return f + g; }
     static lazy_t id() { return 0; }
 };
 
 struct range_set_range_min {
+    static constexpr ll inf = 1LL << 61;
     using value_t = ll;
     using lazy_t = optional<ll>;
     static value_t op(value_t a, value_t b) { return min(a, b); }
-    static value_t e() { return INF; }
+    static value_t e() { return inf; }
     static value_t mapping(lazy_t f, value_t x) { return f ? *f : x; }
     static lazy_t composition(lazy_t f, lazy_t g) { return f ? f : g; }
     static lazy_t id() { return nullopt; }
 };
 
 struct range_add_range_max {
+    static constexpr ll inf = 1LL << 61;
     using value_t = ll;
     using lazy_t = ll;
     static value_t op(value_t a, value_t b) { return max(a, b); }
-    static value_t e() { return -INF; }
+    static value_t e() { return -inf; }
     static value_t mapping(lazy_t f, value_t x) { return x + f; }
     static lazy_t composition(lazy_t f, lazy_t g) { return f + g; }
     static lazy_t id() { return 0; }
 };
 
 struct range_set_range_max {
+    static constexpr ll inf = 1LL << 61;
     using value_t = ll;
     using lazy_t = optional<ll>;
     static value_t op(value_t a, value_t b) { return max(a, b); }
-    static value_t e() { return -INF; }
+    static value_t e() { return -inf; }
     static value_t mapping(lazy_t f, value_t x) { return f ? *f : x; }
     static lazy_t composition(lazy_t f, lazy_t g) { return f ? f : g; }
     static lazy_t id() { return nullopt; }

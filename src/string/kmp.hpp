@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // kmp[i] := max{ l ≤ i | s[:l] == s[(i+1)-l:i+1] }
 // abacaba -> 0010123

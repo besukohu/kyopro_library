@@ -233,7 +233,7 @@ def cmd_index(args: argparse.Namespace) -> int:
             st, _ = r.status()
             url = r.meta.get("url", "")
             sub = r.meta.get("submission", "")
-            deps = "<br>".join(f"`{rel(d)}`" for d in dependencies(r.path) if rel(d) != "src/base.hpp")
+            deps = "<br>".join(f"`{rel(d)}`" for d in dependencies(r.path))
             out.append(
                 f"| [{url.rstrip('/').split('/')[-1] or rel(r.path)}]({url}) | {mark[st]} | {r.meta.get('strength', '')} "
                 f"| {deps} | [提出]({sub}) `{rel(r.path)}` |"

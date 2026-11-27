@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 namespace RollingHash {
 using u64 = unsigned long long;

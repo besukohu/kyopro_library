@@ -1,5 +1,10 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+// template.cpp の乱数エンジン (rnd はこれを使う) を前提とする
+extern mt19937_64 mt;
 
 namespace random_test {
 bool run_test = false;
@@ -96,8 +101,9 @@ int main() {
             if (timediff > test_timelimit) {
                 break;
             }
-            ll seed = mt();
-            xorrand.set_seed(seed);
+            // gen() 内の乱数 (template.cpp の rnd) を seed から再現できるようにする
+            ll seed = random_device{}();
+            mt.seed(seed);
             auto in = gen();
 
             auto out_solve = solve_debug(in);

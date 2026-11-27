@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // Capacity Scaling O(V E log(max cap))
 // 流量を F として O(F E)
@@ -48,7 +50,7 @@ struct Dinic {
                             lv[e.to] = lv[v] + 1;
                         }
                 }
-                while(ll p = dfs(s, t, INF))
+                while(ll p = dfs(s, t, numeric_limits<ll>::max()))
                     flow += p;
             } while(lv[t]);
         return flow;

@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 template <class T> ll sgn(T x) { return (x > 0) - (x < 0); }
 template <class T> struct Point {

@@ -1,5 +1,10 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+// dist の初期値 (到達不能)。-INF + 負のコストでオーバーフローしないよう余裕を持たせる
+constexpr ll BELLMAN_FORD_INF = 1LL << 60;
 
 // 辺
 struct Edge {
@@ -9,11 +14,13 @@ struct Edge {
 };
 
 // ベルマンフォード法 (1.3 最短経路を再構築する)
+// INF := BELLMAN_FORD_INF
 // 負の閉路が存在する場合 true を返し, 負閉路の影響を受ける頂点は -INF
 // にセットされる 頂点 T が負閉路の影響を受けない場合, 頂点 S からの最短経路を
 // path に格納する dist は頂点数と同じサイズ, 全要素 INF で初期化しておく
 bool BellmanFord(const vector<Edge> &eds, vector<ll> &dist, int S, int T,
                  vector<int> &path) {
+    constexpr ll INF = BELLMAN_FORD_INF;
     dist[S] = 0;
 
     vector<ll> p(ssize(dist), -1);

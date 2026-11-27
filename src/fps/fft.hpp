@@ -1,9 +1,11 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // {998244353, 3}, {1811939329, 13}, {2013265921, 31}
-const ll mod = 998244353;
 struct mm {
+    static constexpr ll mod = 998244353;
     ll x;
     mm(ll x_ = 0) : x(x_ % mod) {
         if(x < 0)
@@ -30,14 +32,14 @@ struct mm {
         return c;
     }
 };
-mm g = 3; // 原始根
 void fft(vector<mm> &a) {
+    const mm g = 3; // 原始根
     ll n = a.size(), lg = __lg(n);
     assert((1 << lg) == n);
     vector<mm> b(n);
     for(int l = 1; l < lg + 1; l++) {
         ll w = n >> l;
-        mm s = 1, r = g.pow(mod >> l);
+        mm s = 1, r = g.pow(mm::mod >> l);
         for(ll u = 0; u < n / 2; u += w) {
             for(int d = 0; d < w; d++) {
                 mm x = a[u << 1 | d], y = a[u << 1 | w | d] * s;

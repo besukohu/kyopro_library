@@ -1,6 +1,7 @@
 # verify
 
-ライブラリ本体は `src/` にある。ライブラリ内部の include は相対パスで書く（`#include "../base.hpp"` など）。
+ライブラリ本体は `src/` にある。各ファイルは `#include <bits/stdc++.h>`・`using namespace std;`・`using ll = long long;` だけを前提にし、
+ライブラリ同士の include は相対パスで書く（`#include "../data-structure/sparse_table.hpp"` など）。
 コンテストで使うときは `-I kyopro_lib/src` を付ければ `#include "data-structure/segtree.hpp"` で読める。
 
 ## 自動 verify（competitive-verifier + GitHub Actions）

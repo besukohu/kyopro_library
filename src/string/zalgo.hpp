@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // Z[i] := LCP(s, s[i:])
 // abacaba -> 7010301

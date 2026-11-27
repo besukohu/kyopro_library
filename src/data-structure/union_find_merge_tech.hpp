@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // verified with https://atcoder.jp/contests/abc183/tasks/abc183_f
 

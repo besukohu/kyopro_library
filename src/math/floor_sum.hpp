@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // sum((ax + b) // m for x in range(n))
 // n, m < 2^32
@@ -24,7 +26,7 @@ u64 floor_sum_u(u64 n, u64 m, u64 a, u64 b) {
     }
     return ans;
 }
-ll mod(ll a, ll b) {
+ll floor_sum_mod(ll a, ll b) {
     a %= b;
     if(a < 0)
         a += b;
@@ -33,12 +35,12 @@ ll mod(ll a, ll b) {
 ll floor_sum(ll n, ll m, ll a, ll b) {
     u64 ans = 0;
     if(a < 0) {
-        u64 a2 = mod(a, m);
+        u64 a2 = floor_sum_mod(a, m);
         ans -= (u64)n * (n - 1) / 2 * ((a2 - a) / m);
         a = a2;
     }
     if(b < 0) {
-        u64 b2 = mod(b, m);
+        u64 b2 = floor_sum_mod(b, m);
         ans -= (u64)n * ((b2 - b) / m);
         b = b2;
     }

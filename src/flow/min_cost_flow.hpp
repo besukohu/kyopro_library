@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 struct MCF {
     struct edge {
@@ -32,7 +34,8 @@ struct MCF {
                 if(pot[u] == INFL)
                     continue;
                 for(auto &e : g[u]) {
-                    if(e.cap > 0 && chmin(pot[e.to], pot[u] + e.cost)) {
+                    if(e.cap > 0 && pot[u] + e.cost < pot[e.to]) {
+                        pot[e.to] = pot[u] + e.cost;
                         updated = true;
                     }
                 }
@@ -69,7 +72,7 @@ struct MCF {
                 pot[i] += cost[i];
             ll addflow = f;
             for(int v = t; v != s; v = pv[v])
-                chmin(addflow, g[pv[v]][pe[v]].cap);
+                addflow = min(addflow, g[pv[v]][pe[v]].cap);
             f -= addflow;
             ret += addflow * pot[t];
             for(int v = t; v != s; v = pv[v]) {

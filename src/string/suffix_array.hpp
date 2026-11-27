@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 // returns pair{sa, lcp}
 // sa 長さ n : s[sa[0]:] < s[sa[1]:] < … < s[sa[n-1]:]

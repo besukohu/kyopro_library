@@ -1,16 +1,18 @@
 #pragma once
 
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 #include "../data-structure/lazy_segtree.hpp"
 
-using S = i2;
+using S = array<ll, 2>;
 S op(S a, S b) {
     if (a[0] == b[0])
         return S{a[0], a[1] + b[1]};
     else
         return (a < b ? a : b);
 }
-S e() { return S{INF, 0}; }
+S e() { return S{1LL << 61, 0}; }
 using F = ll;
 S mapping(F f, S x) { return S{f + x[0], x[1]}; }
 F composition(F f, F g) { return f + g; }
@@ -24,7 +26,7 @@ struct area_of_union_of_rectangles {
 
     // [h1,h2)*[w1,w2)の長方形を追加
     void add_rectangle(ll h1, ll w1, ll h2, ll w2) {
-        rects.push_back(i4{h1, w1, h2, w2});
+        rects.push_back(array<ll, 4>{h1, w1, h2, w2});
     }
 
     // 長方形領域の和集合の面積を返す
@@ -43,7 +45,7 @@ struct area_of_union_of_rectangles {
         hs.erase(unique(hs.begin(), hs.end()), hs.end());
         ws.erase(unique(ws.begin(), ws.end()), ws.end());
 
-        vector<vector<i3>> query(hs.size());
+        vector<vector<array<ll, 3>>> query(hs.size());
         for (auto& [h1, w1, h2, w2] : rects) {
             ll l = lower_bound(ws.begin(), ws.end(), w1) - ws.begin();
             ll r = lower_bound(ws.begin(), ws.end(), w2) - ws.begin();
@@ -53,7 +55,7 @@ struct area_of_union_of_rectangles {
             query[d].push_back({l, r, -1});
         }
 
-        lazy_segtree<S, op, e, F, mapping, composition, id> seg(vector<S>(ws.size(), i2{0, 0}));
+        lazy_segtree<S, op, e, F, mapping, composition, id> seg(vector<S>(ws.size(), S{0, 0}));
         for (int i = 0; i + 1 < ws.size(); i++) {
             seg.set(i, {0, ws[i + 1] - ws[i]});
         }
@@ -80,5 +82,5 @@ struct area_of_union_of_rectangles {
     }
 
    private:
-    vector<i4> rects;
+    vector<array<ll, 4>> rects;
 };

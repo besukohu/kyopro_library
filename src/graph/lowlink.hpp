@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 template <typename G>
 struct Lowlink {
@@ -21,11 +23,11 @@ struct Lowlink {
             if(ord[e] == -1) {
                 cnt++;
                 k = dfs(e, k, x);
-                chmin(low[x], low[e]);
+                low[x] = min(low[x], low[e]);
                 is_arti |= (p != -1) && (low[e] >= ord[x]);
                 if(ord[x] < low[e]) bridge.emplace_back(minmax(x, e));
             } else if(e != p or second) {
-                chmin(low[x], ord[e]);
+                low[x] = min(low[x], ord[e]);
             } else {
                 second = true;
             }

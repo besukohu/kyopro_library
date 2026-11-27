@@ -42,8 +42,8 @@ jobs:
         with:
           output-path: verify_files.json
           config: .competitive-verifier/config.toml
-          # コンテスト用テンプレートは -I src 前提なので対象外
-          exclude: template.cpp
+          # コンテスト用テンプレート (main を含む) は対象外
+          exclude: src/template.cpp
       - name: parse-doxygen
         uses: competitive-verifier/actions/parse-doxygen@v2
         with:

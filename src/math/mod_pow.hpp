@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 // https://github.com/drken1215/algorithm/blob/master/MathNumberTheory/mod_pow_inv.cpp
 
 template <class T_VAL, class T_MOD>

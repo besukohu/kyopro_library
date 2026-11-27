@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 template <class T>
 struct RMQ {
@@ -15,7 +17,7 @@ struct RMQ {
     }
     T query(ll a, ll b) {
         if (a == b)
-            return INF;
+            return numeric_limits<T>::max();
         ll l = __lg(b - a);
         return min(jmp[l][a], jmp[l][b - (1 << l)]);
     }

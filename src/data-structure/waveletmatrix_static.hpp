@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 struct BitVector {
     using ull = uint64_t;
@@ -67,7 +69,7 @@ struct WaveletMatrix {
     };
 
     // [l,r)->[ret[0],ret[1]),[ret[2],ret[3]);
-    i4 get_next_range(ll h, ll l, ll r) {
+    array<ll, 4> get_next_range(ll h, ll l, ll r) {
         ll a0 = dir[h].rank0(l);
         ll a1 = dir[h].rank1(l);
         ll b0 = dir[h].rank0(r);

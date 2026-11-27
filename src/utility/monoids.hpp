@@ -1,5 +1,7 @@
 #pragma once
-#include "../base.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 template <class M>
 concept monoid = requires {
@@ -27,11 +29,13 @@ struct affine_monoid {
 };
 
 struct min_monoid {
+    static constexpr ll inf = 1LL << 61;
     using value_t = ll;
     static value_t op(value_t a, value_t b) { return min(a, b); }
-    static value_t e() { return INF; }
+    static value_t e() { return inf; }
 };
 struct min_count_monoid {
+    static constexpr ll inf = 1LL << 61;
     using value_t = pair<ll, int>;
     static value_t op(value_t a, value_t b) {
         if (a.first == b.first)
@@ -39,15 +43,17 @@ struct min_count_monoid {
         else
             return (a < b ? a : b);
     }
-    static value_t e() { return {INF, 0}; }
+    static value_t e() { return {inf, 0}; }
 };
 
 struct max_monoid {
+    static constexpr ll inf = 1LL << 61;
     using value_t = ll;
     static value_t op(value_t a, value_t b) { return max(a, b); }
-    static value_t e() { return -INF; }
+    static value_t e() { return -inf; }
 };
 struct max_count_monoid {
+    static constexpr ll inf = 1LL << 61;
     using value_t = pair<ll, int>;
     static value_t op(value_t a, value_t b) {
         if (a.first == b.first)
@@ -55,5 +61,5 @@ struct max_count_monoid {
         else
             return (a > b ? a : b);
     }
-    static value_t e() { return {-INF, 0}; }
+    static value_t e() { return {-inf, 0}; }
 };

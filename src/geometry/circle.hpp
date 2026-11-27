@@ -80,7 +80,7 @@ pair<P, P> closest(vector<P> v) {
    assert(v.size() > 1);
    set<P> S;
    ranges::sort(v, {}, &P::y);
-   pair<ll, pair<P, P>> ret{INF, {P(), P()}};
+   pair<ll, pair<P, P>> ret{numeric_limits<ll>::max(), {P(), P()}};
    ll j = 0;
    for(P p : v) {
       P d{1 + (ll)sqrt(ret.first), 0};
