@@ -1,12 +1,9 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/aplusb
 #include <bits/stdc++.h>
 using namespace std;
-
 using ll = long long;
 
 bool is_multi = false;
-
-ll mod = 998244353;
 
 void solve() {
     ll A, B;
