@@ -1,0 +1,11 @@
+# competitive-verifier の設定
+# https://competitive-verifier.github.io/competitive-verifier/document.ja.html
+
+[languages.cpp]
+# PROBLEM などは `// competitive-verifier: PROBLEM ...` のコメントで書く（#define は読まない）
+read_macros = false
+
+[[languages.cpp.environments]]
+CXX = "g++"
+# AC Library は CI で /tmp/ac-library に clone する（.github/workflows/verify.yml 参照）
+CXXFLAGS = ["-std=c++20", "-O2", "-Wall", "-I", "/tmp/ac-library"]

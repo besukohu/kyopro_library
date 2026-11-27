@@ -1,0 +1,19 @@
+# 手動 verify の記録が古くなっていないか（依存ライブラリが変わっていないか）を調べ，
+# タグごとの一覧を Actions の Summary に出す。古いものがあっても失敗にはしない（warning のみ）。
+name: manual-verify
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check manual verification records
+        run: python3 scripts/manual_verify.py check --github
+      - name: Write index to summary
+        run: python3 scripts/manual_verify.py index >> "$GITHUB_STEP_SUMMARY"
