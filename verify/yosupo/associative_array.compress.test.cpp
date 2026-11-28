@@ -1,7 +1,7 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/associative_array
 #include <bits/stdc++.h>
 
-#include "utility/coordinate_compression.hpp"
+#include "src/utility/coordinate_compression.hpp"
 using namespace std;
 using ll = long long;
 using i3 = array<ll, 3>;
