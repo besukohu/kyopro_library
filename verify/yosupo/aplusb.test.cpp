@@ -8,7 +8,7 @@ bool is_multi = false;
 void solve() {
     ll A, B;
     cin >> A >> B;
-    cout << A + B << endl;
+    cout << A + B << '\n';
 }
 
 int main() {

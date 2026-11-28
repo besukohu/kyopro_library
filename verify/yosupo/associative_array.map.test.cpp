@@ -20,9 +20,9 @@ void solve() {
             ll K;
             cin >> K;
             if (mp.contains(K)) {
-                cout << mp[K] << endl;
+                cout << mp[K] << '\n';
             } else {
-                cout << 0 << endl;
+                cout << 0 << '\n';
             }
         }
     }

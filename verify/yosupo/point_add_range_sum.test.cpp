@@ -1,29 +1,32 @@
-// competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/associative_array
+// competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/point_add_range_sum
 #include <bits/stdc++.h>
+
 using namespace std;
 using ll = long long;
 
 bool is_multi = false;
 
+#include "src/data-structure/fenwick_tree.hpp"
+
 void solve() {
-    ll Q;
-    cin >> Q;
-    unordered_map<ll, ll> mp;
+    ll N, Q;
+    cin >> N >> Q;
+    vector<ll> A(N);
+    for (auto& a : A) cin >> a;
+
+    FenwickTree<ll> bit(A);
+
     while (Q--) {
         ll T;
         cin >> T;
         if (T == 0) {
-            ll K, V;
-            cin >> K >> V;
-            mp[K] = V;
+            ll P, X;
+            cin >> P >> X;
+            bit.add(P, X);
         } else {
-            ll K;
-            cin >> K;
-            if (mp.contains(K)) {
-                cout << mp[K] << endl;
-            } else {
-                cout << 0 << endl;
-            }
+            ll L, R;
+            cin >> L >> R;
+            cout << bit.sum(L, R) << '\n';
         }
     }
 }

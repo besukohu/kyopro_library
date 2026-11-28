@@ -32,7 +32,7 @@ void solve() {
         if (x[0] == 0) {
             ans[za.idx(x[1])] = x[2];
         } else {
-            cout << ans[za.idx(x[1])] << endl;
+            cout << ans[za.idx(x[1])] << '\n';
         }
     }
 }

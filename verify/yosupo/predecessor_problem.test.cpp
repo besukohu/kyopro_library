@@ -25,13 +25,13 @@ void solve() {
         } else if (TY == 1) {
             bit.set(K, 0);
         } else if (TY == 2) {
-            cout << bit[K] << endl;
+            cout << bit[K] << '\n';
         } else if (TY == 3) {
             ll res = bit.lower_bound_right(K, 1);
-            cout << (res == N + 1 ? -1 : res - 1) << endl;
+            cout << (res == N + 1 ? -1 : res - 1) << '\n';
         } else if (TY == 4) {
             ll res = bit.lower_bound_left(K + 1, 1);
-            cout << (res == -1 ? -1 : res) << endl;
+            cout << (res == -1 ? -1 : res) << '\n';
         }
     }
 }
