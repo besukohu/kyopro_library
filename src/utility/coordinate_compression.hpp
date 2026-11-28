@@ -5,7 +5,6 @@
 #include <vector>
 
 // 座標圧縮
-// original:besukohu
 
 template <class S>
 struct CoordinateCompression {
@@ -25,4 +24,4 @@ struct CoordinateCompression {
     const S& operator[](int i) const { return xs[i]; }
 };
 
-// template struct coordinate_compression<long long>;
+// template struct CoordinateCompression<long long>;
