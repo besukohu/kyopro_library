@@ -25,12 +25,12 @@ void solve() {
             auto r = sh.kth(X - 1);
             cout << (r ? *r : -1) << '\n';
         } else if (T == 3) {
-            cout << sh.count_less(X + 1) << '\n';
+            cout << sh.count_le(X) << '\n';
         } else if (T == 4) {
-            auto r = sh.le(X);
+            auto r = sh.get_le(X);
             cout << (r ? *r : -1) << '\n';
         } else {
-            auto r = sh.ge(X);
+            auto r = sh.get_ge(X);
             cout << (r ? *r : -1) << '\n';
         }
     }

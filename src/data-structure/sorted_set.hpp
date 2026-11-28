@@ -7,13 +7,14 @@
 /*
 平方分割による順序付き集合（重複なし）
 各クエリO(√N) 定数倍は軽い
+T には operator< だけを要求する（== や x+1 は使わない）
 
 SortedSet<int> s(vector<int>{...});
 s.insert(x); s.erase(x); s.contains(x);   // insert / erase は変化があれば true
 s.kth(k);        // 小さい方から k 番目（0-indexed）、なければ nullopt
-s.count_less(x); // x 未満の個数
-s.ge(x);         // x 以上で最小、なければ nullopt
-s.le(x);         // x 以下で最大、なければ nullopt
+s.count_lt(x); s.count_le(x); s.count_ge(x); s.count_gt(x);  // x 未満 / 以下 / 以上 / より大きい 要素の個数
+s.get_lt(x); s.get_le(x);  // x 未満 / 以下 で最大、なければ nullopt
+s.get_ge(x); s.get_gt(x);  // x 以上 / より大きい で最小、なければ nullopt
 */
 template <class T>
 struct SortedSet {
@@ -24,22 +25,29 @@ struct SortedSet {
     SortedSet() = default;
     explicit SortedSet(std::vector<T> v) {
         std::sort(v.begin(), v.end());
-        v.erase(std::unique(v.begin(), v.end()), v.end());
+        v.erase(std::unique(v.begin(), v.end(), [](const T& a, const T& b) { return !(a < b) && !(b < a); }), v.end());
         n = v.size();
         for (int i = 0; i < n; i += B) bk.emplace_back(v.begin() + i, v.begin() + std::min(n, i + B));
     }
     int size() const { return n; }
 
-    // x 以上の要素を含みうる最初のバケット（なければ最後のバケット）
-    int find_bucket(const T& x) const {
-        int i = std::partition_point(bk.begin(), bk.end(), [&](auto& b) { return b.back() < x; }) - bk.begin();
-        return std::min(i, int(bk.size()) - 1);
+   private:
+    // 末尾が x 以上の最初のバケット（なければ bk.size()）
+    int bucket_ge(const T& x) const {
+        return std::partition_point(bk.begin(), bk.end(), [&](auto& b) { return b.back() < x; }) - bk.begin();
     }
+    // 末尾が x より大きい最初のバケット（なければ bk.size()）
+    int bucket_gt(const T& x) const {
+        return std::partition_point(bk.begin(), bk.end(), [&](auto& b) { return !(x < b.back()); }) - bk.begin();
+    }
+
+   public:
     bool contains(const T& x) const {
-        if (n == 0) return false;
-        auto& b = bk[find_bucket(x)];
+        int i = bucket_ge(x);
+        if (i == (int)bk.size()) return false;
+        auto& b = bk[i];
         auto it = std::lower_bound(b.begin(), b.end(), x);
-        return it != b.end() && *it == x;
+        return !(x < *it);  // *it >= x は保証されているので、x < *it でなければ等しい
     }
     // 新しく入ったら true
     bool insert(const T& x) {
@@ -48,10 +56,10 @@ struct SortedSet {
             n = 1;
             return true;
         }
-        int i = find_bucket(x);
+        int i = std::min(bucket_ge(x), int(bk.size()) - 1);
         auto& b = bk[i];
         auto it = std::lower_bound(b.begin(), b.end(), x);
-        if (it != b.end() && *it == x) return false;
+        if (it != b.end() && !(x < *it)) return false;
         b.insert(it, x);
         n++;
         if ((int)b.size() > 2 * B) {
@@ -63,11 +71,11 @@ struct SortedSet {
     }
     // 消したら true
     bool erase(const T& x) {
-        if (n == 0) return false;
-        int i = find_bucket(x);
+        int i = bucket_ge(x);
+        if (i == (int)bk.size()) return false;
         auto& b = bk[i];
         auto it = std::lower_bound(b.begin(), b.end(), x);
-        if (it == b.end() || *it != x) return false;
+        if (x < *it) return false;
         b.erase(it);
         n--;
         if (b.empty()) bk.erase(bk.begin() + i);
@@ -82,8 +90,9 @@ struct SortedSet {
         }
         return std::nullopt;
     }
+
     // x 未満の要素の個数
-    int count_less(const T& x) const {
+    int count_lt(const T& x) const {
         int res = 0;
         for (auto& b : bk) {
             if (b.back() < x) {
@@ -94,22 +103,53 @@ struct SortedSet {
         }
         return res;
     }
-    // x 以上で最小の要素
-    std::optional<T> ge(const T& x) const {
-        if (n == 0) return std::nullopt;
-        auto& b = bk[find_bucket(x)];
-        auto it = std::lower_bound(b.begin(), b.end(), x);
-        if (it == b.end()) return std::nullopt;
-        return *it;
+    // x 以下の要素の個数
+    int count_le(const T& x) const {
+        int res = 0;
+        for (auto& b : bk) {
+            if (!(x < b.back())) {
+                res += b.size();
+                continue;
+            }
+            return res + int(std::upper_bound(b.begin(), b.end(), x) - b.begin());
+        }
+        return res;
     }
-    // x 以下で最大の要素
-    std::optional<T> le(const T& x) const {
-        if (n == 0) return std::nullopt;
-        int i = find_bucket(x);
-        auto& b = bk[i];
-        auto it = std::upper_bound(b.begin(), b.end(), x);
-        if (it != b.begin()) return *std::prev(it);
+    int count_ge(const T& x) const { return n - count_lt(x); }  // x 以上の要素の個数
+    int count_gt(const T& x) const { return n - count_le(x); }  // x より大きい要素の個数
+
+    // x 未満で最大の要素
+    std::optional<T> get_lt(const T& x) const {
+        int i = bucket_ge(x);
+        if (i < (int)bk.size()) {
+            auto& b = bk[i];
+            auto it = std::lower_bound(b.begin(), b.end(), x);
+            if (it != b.begin()) return *std::prev(it);
+        }
         if (i == 0) return std::nullopt;
         return bk[i - 1].back();
+    }
+    // x 以下で最大の要素
+    std::optional<T> get_le(const T& x) const {
+        int i = bucket_gt(x);
+        if (i < (int)bk.size()) {
+            auto& b = bk[i];
+            auto it = std::upper_bound(b.begin(), b.end(), x);
+            if (it != b.begin()) return *std::prev(it);
+        }
+        if (i == 0) return std::nullopt;
+        return bk[i - 1].back();
+    }
+    // x 以上で最小の要素
+    std::optional<T> get_ge(const T& x) const {
+        int i = bucket_ge(x);
+        if (i == (int)bk.size()) return std::nullopt;
+        return *std::lower_bound(bk[i].begin(), bk[i].end(), x);
+    }
+    // x より大きい最小の要素
+    std::optional<T> get_gt(const T& x) const {
+        int i = bucket_gt(x);
+        if (i == (int)bk.size()) return std::nullopt;
+        return *std::upper_bound(bk[i].begin(), bk[i].end(), x);
     }
 };
