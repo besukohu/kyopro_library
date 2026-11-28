@@ -111,6 +111,8 @@ jobs:
           split-size: ${{ env.SPLIT_SIZE }}
           split-index: ${{ matrix.index }}
           timeout: 1800
+          # 1ケースあたりの TLE 判定（秒）。ファイルに "// competitive-verifier: TLE n" があればそちらが優先
+          tle: 10
           prev-result: ${{ steps.restore-cached-results.outputs.cache-hit && 'merged-result.json' || ''}}
 
       - name: Upload result artifact

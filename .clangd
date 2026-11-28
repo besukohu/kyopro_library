@@ -1,0 +1,11 @@
+InlayHints:
+  ParameterNames: No
+
+CompileFlags:
+  Add:
+    - -std=gnu++23
+    - -Wall
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: Strict
