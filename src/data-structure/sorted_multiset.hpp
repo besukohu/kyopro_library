@@ -7,7 +7,7 @@
 /*
 平方分割による順序付き集合（重複あり）
 各クエリO(√N) 定数倍は軽い
-T には operator< だけを要求する（== や x+1 は使わない）
+T には operator< だけを要求する
 
 SortedMultiset<int> s(vector<int>{...});
 s.insert(x); s.erase(x); s.contains(x); s.count(x);  // erase は 1 個だけ消し、消したら true
@@ -55,7 +55,6 @@ struct SortedMultiset {
             n = 1;
             return;
         }
-        // 同じ値の後ろに入れる（どこに入れてもソート順は保たれる）
         int i = std::min(bucket_gt(x), int(bk.size()) - 1);
         auto& b = bk[i];
         b.insert(std::upper_bound(b.begin(), b.end(), x), x);
@@ -112,8 +111,10 @@ struct SortedMultiset {
         }
         return res;
     }
-    int count_ge(const T& x) const { return n - count_lt(x); }  // x 以上の要素の個数
-    int count_gt(const T& x) const { return n - count_le(x); }  // x より大きい要素の個数
+    // x 以上の要素の個数
+    int count_ge(const T& x) const { return n - count_lt(x); }
+    // x より大きい要素の個数
+    int count_gt(const T& x) const { return n - count_le(x); }
 
     // x 未満で最大の要素
     std::optional<T> get_lt(const T& x) const {

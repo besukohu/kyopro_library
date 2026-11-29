@@ -7,7 +7,7 @@
 /*
 平方分割による順序付き集合（重複なし）
 各クエリO(√N) 定数倍は軽い
-T には operator< だけを要求する（== や x+1 は使わない）
+T には operator< だけを要求する
 
 SortedSet<int> s(vector<int>{...});
 s.insert(x); s.erase(x); s.contains(x);   // insert / erase は変化があれば true
