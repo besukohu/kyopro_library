@@ -9,7 +9,7 @@
 // ポテンシャル付きUnionFind
 // 群を要求(二項演算、単位元、逆元)
 template <class S, auto op, auto e, auto inv>
-struct PotentializedUnionFind {
+struct UnionFindWithPotential {
     static_assert(std::is_invocable_r_v<S, decltype(op), S, S>, "broken op");
     static_assert(std::is_invocable_r_v<S, decltype(e)>, "broken e");
     static_assert(std::is_invocable_r_v<S, decltype(inv), S>, "broken inv");
@@ -19,7 +19,7 @@ struct PotentializedUnionFind {
     // 親とのポテンシャルの差
     std::vector<S> w;
 
-    explicit PotentializedUnionFind(int node_size) : sz(node_size), par(sz), size_(sz, 1), w(sz, e()) {
+    explicit UnionFindWithPotential(int node_size) : sz(node_size), par(sz), size_(sz, 1), w(sz, e()) {
         std::iota(par.begin(), par.end(), 0);
     }
     int find(int x) {

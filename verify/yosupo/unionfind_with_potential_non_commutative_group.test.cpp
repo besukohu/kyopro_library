@@ -3,7 +3,7 @@
 using namespace std;
 using ll = long long;
 
-#include "src/data-structure/potentialized_union_find.hpp"
+#include "src/data-structure/union_find_with_potential.hpp"
 
 bool is_multi = false;
 ll mod = 998244353;
@@ -25,7 +25,7 @@ void solve() {
     auto inv = [](i4 x) -> i4 {
         return {x[3], (mod - x[1]) % mod, (mod - x[2]) % mod, x[0]};
     };
-    PotentializedUnionFind<i4, op, e, inv> uf(N);
+    UnionFindWithPotential<i4, op, e, inv> uf(N);
 
     while (Q--) {
         ll T, U, V;

@@ -17,6 +17,9 @@ struct RangeParallelUnionFind {
 
     explicit RangeParallelUnionFind(int node_size) : sz(node_size), uf(std::bit_width((unsigned)sz), UnionFind(sz)) {}
 
+    int find(int x) {
+        return uf[0].find(x);
+    }
     // f(root, child): child の成分が root の成分に吸収された直後に呼ばれる
     template <class F>
     void unite(int x, int y, int k, F&& f) {
